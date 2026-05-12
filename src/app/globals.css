@@ -1,26 +1,264 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
+
+  --color-base-black: #000000;
+  --color-base-white: #ffffff;
+
+  --brand-orange: #ff6f20;
+
+  --radius-md: 8px;
+
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 6px;
+  --spacing-md: 8px;
+  --spacing-lg: 12px;
+  --spacing-xl: 16px;
+  --spacing-2xl: 20px;
+  --spacing-3xl: 24px;
+
+  --container-padding-mobile: 16px;
+
+  /*Light Mode Color Tokens */
+
+
+  --hintro-bg-primary: #ffffff;
+  --hintro-bg-primary-hover: #f9fafb;
+  --hintro-bg-disabled: #f2f4f7;
+  --hintro-bg-success-secondary: #dbf9e6;
+
+  --hintro-text-white: #ffffff;
+  --hintro-text-tertiary: #475467;
+  --hintro-text-secondary: #344054;
+  --hintro-text-secondary-hover: #18212f;
+
+  --hintro-fg-white: #ffffff;
+  --hintro-fg-disabled: #98a1b2;
+  --hintro-fg-disabled-subtle: #d0d5dd;
+  --hintro-fg-success-secondary: #17b169;
+  --hintro-fg-quinary: #98a1b2;
+  --hintro-fg-quinary-hover: #667085;
+
+  --hintro-border-primary: #d0d5dd;
+  --hintro-border-disabled-subtle: #eaecf0;
+
+  --hintro-btn-primary-bg: #7e56d8;
+  --hintro-btn-primary-bg-hover: #6840c6;
+  --hintro-btn-primary-fg: #ffffff;
+  --hintro-btn-primary-fg-hover: #ffffff;
+  --hintro-btn-primary-border: #7e56d8;
+  --hintro-btn-primary-border-hover: #6840c6;
+
+  --hintro-btn-secondary-bg: #ffffff;
+  --hintro-btn-secondary-bg-hover: #f9fafb;
+  --hintro-btn-secondary-fg: #344054;
+  --hintro-btn-secondary-fg-hover: #18212f;
+  --hintro-btn-secondary-border: #d0d5dd;
+  --hintro-btn-secondary-border-hover: #d0d5dd;
+
+  --hintro-btn-sec-color-bg: #ffffff;
+  --hintro-btn-sec-color-bg-hover: #f9f5ff;
+  --hintro-btn-sec-color-fg: #6840c6;
+  --hintro-btn-sec-color-fg-hover: #52379e;
+  --hintro-btn-sec-color-border: #d6bbfb;
+  --hintro-btn-sec-color-border-hover: #d6bbfb;
+
+  --hintro-btn-tertiary-fg: #475467;
+  --hintro-btn-tertiary-fg-hover: #344054;
+  --hintro-btn-tertiary-bg-hover: #f9fafb;
+
+  --hintro-btn-tertiary-color-fg: #6840c6;
+  --hintro-btn-tertiary-color-fg-hover: #52379e;
+  --hintro-btn-tertiary-color-bg-hover: #f9f5ff;
+
+  /* Shadcn base tokens */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0c111d;
+  --card: #ffffff;
+  --card-foreground: #0c111d;
+  --popover: #ffffff;
+  --popover-foreground: #0c111d;
+  --primary: #7e56d8;
+  --primary-foreground: #ffffff;
+  --secondary: #f9fafb;
+  --secondary-foreground: #344054;
+  --muted: #f2f4f7;
+  --muted-foreground: #475467;
+  --accent: #f9f5ff;
+  --accent-foreground: #6840c6;
+  --destructive: #d92d20;
+  --border: #d0d5dd;
+  --input: #d0d5dd;
+  --ring: #7e56d8;
+  --radius: 0.5rem;
+
+  /* Sidebar tokens */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #344054;
+  --sidebar-primary: #7e56d8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4ebff;
+  --sidebar-accent-foreground: #6840c6;
+  --sidebar-border: #eaecf0;
+  --sidebar-ring: #7e56d8;
+}
+
+.dark {
+  /*Dark Mode Color Tokens*/
+
+  --hintro-bg-primary: #0c111d;
+  --hintro-bg-primary-hover: #1f242f;
+  --hintro-bg-disabled: #1f242f;
+  --hintro-bg-success-secondary: #069454;
+
+  --hintro-text-white: #ffffff;
+  --hintro-text-tertiary: #94969c;
+  --hintro-text-secondary: #cecfd2;
+  --hintro-text-secondary-hover: #ececed;
+
+  --hintro-fg-white: #ffffff;
+  --hintro-fg-disabled: #85888e;
+  --hintro-fg-disabled-subtle: #61646c;
+  --hintro-fg-success-secondary: #47cd89;
+  --hintro-fg-quinary: #85888e;
+  --hintro-fg-quinary-hover: #94969c;
+
+  --hintro-border-primary: #333741;
+  --hintro-border-disabled-subtle: #1f242f;
+
+  --hintro-btn-primary-bg: #7e56d8;
+  --hintro-btn-primary-bg-hover: #6840c6;
+  --hintro-btn-primary-fg: #ffffff;
+  --hintro-btn-primary-fg-hover: #ffffff;
+  --hintro-btn-primary-border: #7e56d8;
+  --hintro-btn-primary-border-hover: #6840c6;
+
+  --hintro-btn-secondary-bg: #161b26;
+  --hintro-btn-secondary-bg-hover: #1f242f;
+  --hintro-btn-secondary-fg: #cecfd2;
+  --hintro-btn-secondary-fg-hover: #f0f1f1;
+  --hintro-btn-secondary-border: #333741;
+  --hintro-btn-secondary-border-hover: #333741;
+
+  --hintro-btn-sec-color-bg: #161b26;
+  --hintro-btn-sec-color-bg-hover: #1f242f;
+  --hintro-btn-sec-color-fg: #cecfd2;
+  --hintro-btn-sec-color-fg-hover: #f0f1f1;
+  --hintro-btn-sec-color-border: #333741;
+  --hintro-btn-sec-color-border-hover: #333741;
+
+  --hintro-btn-tertiary-fg: #94969c;
+  --hintro-btn-tertiary-fg-hover: #ececed;
+  --hintro-btn-tertiary-bg-hover: #1f242f;
+
+  --hintro-btn-tertiary-color-fg: #cecfd2;
+  --hintro-btn-tertiary-color-fg-hover: #f0f1f1;
+  --hintro-btn-tertiary-color-bg-hover: #1f242f;
+
+  --background: #0c111d;
+  --foreground: #f0f1f1;
+  --card: #161b26;
+  --card-foreground: #f0f1f1;
+  --popover: #161b26;
+  --popover-foreground: #f0f1f1;
+  --primary: #7e56d8;
+  --primary-foreground: #ffffff;
+  --secondary: #1f242f;
+  --secondary-foreground: #cecfd2;
+  --muted: #1f242f;
+  --muted-foreground: #94969c;
+  --accent: #1f242f;
+  --accent-foreground: #cecfd2;
+  --destructive: #f04438;
+  --border: #333741;
+  --input: #333741;
+  --ring: #7e56d8;
+
+  --sidebar: #0c111d;
+  --sidebar-foreground: #cecfd2;
+  --sidebar-primary: #7e56d8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1f242f;
+  --sidebar-accent-foreground: #cecfd2;
+  --sidebar-border: #333741;
+  --sidebar-ring: #7e56d8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-inter);
+
+  --color-hintro-bg: var(--hintro-bg-primary);
+  --color-hintro-bg-hover: var(--hintro-bg-primary-hover);
+  --color-hintro-bg-disabled: var(--hintro-bg-disabled);
+  --color-hintro-bg-success: var(--hintro-bg-success-secondary);
+  --color-hintro-text-tertiary: var(--hintro-text-tertiary);
+  --color-hintro-text-secondary: var(--hintro-text-secondary);
+  --color-hintro-text-secondary-hover: var(--hintro-text-secondary-hover);
+  --color-hintro-border: var(--hintro-border-primary);
+  --color-hintro-border-subtle: var(--hintro-border-disabled-subtle);
+  --color-hintro-fg-disabled: var(--hintro-fg-disabled);
+  --color-hintro-fg-disabled-subtle: var(--hintro-fg-disabled-subtle);
+  --color-hintro-fg-success: var(--hintro-fg-success-secondary);
+  --color-hintro-fg-quinary: var(--hintro-fg-quinary);
+  --color-hintro-purple: var(--hintro-btn-primary-bg);
+  --color-hintro-purple-hover: var(--hintro-btn-primary-bg-hover);
+  --color-hintro-purple-light: var(--hintro-btn-sec-color-bg-hover);
+  --color-hintro-brand: var(--brand-orange);
+
+  /* Shadcn compat */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
 }
